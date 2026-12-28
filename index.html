@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BriefHilfe-DE</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 5%;max-width:1180px;background:#f2f5f4;color:#163737;font:16px/1.5 system-ui,sans-serif}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+b{font-size:21px;letter-spacing:-.7px}b:before{content:'✉';background:#145952;color:white;padding:5px 9px;border-radius:10px;margin-right:9px}
+h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.3px;line-height:1.1;margin:40px 0 12px}
+p,small{color:#486563}main{display:grid;grid-template-columns: 2fr 3fr;gap:20px;margin-top:28px}
+section,aside{min-width:0;background:white;border-radius:20px;padding:clamp(18px,3vw,34px);border:1px solid #dfe7e5}
+aside{border-top:5px solid #e6ad47}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:17px}
+input,select,button{font:inherit;font-weight:400;font-size:16px;max-width:100%;border:1px solid #b9cdca;border-radius:10px;background:white;color:inherit;padding:12px}
+label>*{display:block;width:100%;margin-top:6px}
+button{cursor:pointer;font-weight:600}button:first-child{background:#145952;color:white;border-color:#145952}
+h2{font-size:14px;color:#22645d;letter-spacing:1px;margin:0 0 20px}
+article{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin-bottom:25px}article:first-line{font-weight:bold}
+small{display:block;margin-top:15px}#msg{color:#145952;font-weight:bold}
+@media(max-width:780px){main{grid-template-columns:1fr}header select{padding:9px}body{padding:18px 4%}}
+@media print{body,aside,main{background:white;border:0;padding:0;display:block;color:black}header,h1,p,section,h2,footer,small,#msg{display:none}}
+</style>
+<header><b>BriefHilfe-DE</b><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<h1></h1><p></p>
+<main><section>
+<label><span></span><select id="office"><option>Jobcenter</option><option>AOK</option><option>Ausländerbehörde</option><option>Familienkasse</option><option>Agentur für Arbeit</option></select></label>
+<label><span></span><select id="topic"></select></label>
+<label><span></span><input id="who" maxlength="120" autocomplete="off"></label>
+<label><span></span><input id="ref" maxlength="80" autocomplete="off"></label>
+<label><span></span><input type="date" id="day"></label>
+<button id="clear"></button>
+</section>
+<aside><h2></h2><article lang="de"></article>
+<footer><button id="copy"></button><button id="paper"></button></footer>
+<div role="status" id="msg"></div><small></small></aside></main>
+<script>
+const $=s=>document.querySelector(s);
+const ui={
+ru:'Письмо на немецком|Выбери учреждение и тему. Личные данные можно добавить после копирования.|Кому|О чём пишем|Имя и фамилия латиницей|Номер дела или страховки|Дата письма|Очистить|ТЕКСТ ПИСЬМА · DE|Скопировать|Печать|Проверь текст и подпись. Данные обрабатываются в браузере. Сайт не отправляет письма.|Скопировано|Текст выделен. Выбери «Копировать».|Статус заявления|Подтверждение получения документов|Запись на приём|Какие документы нужны?|Задержка выплаты|Просьба об отсрочке платежа',
+uk:'Лист німецькою|Вибери установу й тему. Особисті дані можна додати після копіювання.|Кому|Тема звернення|Ім’я та прізвище латиницею|Номер справи або страхування|Дата листа|Очистити|ТЕКСТ ЛИСТА · DE|Копіювати|Друк|Перевір текст і підпис. Дані обробляються у браузері. Сайт не надсилає листів.|Скопійовано|Текст виділено. Обери «Копіювати».|Стан розгляду заяви|Підтвердження отримання документів|Запис на прийом|Які документи потрібні?|Затримка виплати|Прохання відстрочити платіж',
+de:'Brief auf Deutsch|Wähle die Stelle und das Thema. Persönliche Daten kannst du nach dem Kopieren ergänzen.|An wen|Anliegen|Vor- und Nachname|Aktenzeichen oder Versicherungsnummer|Briefdatum|Leeren|BRIEFTEXT · DE|Kopieren|Drucken|Prüfe Text und Unterschrift. Die Daten bleiben im Browser. Die Seite verschickt keine Briefe.|Kopiert|Text markiert. Wähle „Kopieren“.|Stand meines Antrags|Eingang bestätigen|Termin vereinbaren|Benötigte Unterlagen|Ausstehende Zahlung|Zahlungsaufschub',
+en:'Write a letter in German|Choose an institution and a topic. You can add personal details after copying.|Recipient|Topic|Full name in Latin letters|Case or insurance number|Letter date|Clear|LETTER · DE|Copy|Print|Check the text and signature. Data is processed in your browser. This site does not send letters.|Copied|Text selected. Choose Copy.|Application status|Confirm receipt of documents|Request an appointment|Required documents|Delayed payment|Request more time to pay'
+};
+const templates=[
+['Bearbeitungsstand meines Antrags','bitte teilen Sie mir mit, wie weit die Bearbeitung meines Antrags fortgeschritten ist und wann ich voraussichtlich mit einer Entscheidung rechnen kann.'],
+['Eingangsbestätigung','bitte bestätigen Sie mir schriftlich, wann meine Unterlagen bei Ihnen eingegangen sind. Bitte teilen Sie mir auch mit, ob noch etwas fehlt.'],
+['Terminanfrage','ich möchte mein Anliegen gerne persönlich mit Ihnen besprechen. Könnten Sie mir bitte einen Termin vorschlagen und mitteilen, welche Unterlagen ich mitbringen soll?'],
+['Benötigte Unterlagen','bitte teilen Sie mir mit, welche Unterlagen Sie für die Bearbeitung meines Anliegens benötigen und bis wann ich diese einreichen soll.'],
+['Ausstehende Zahlung','die erwartete Zahlung ist bisher nicht auf meinem Konto eingegangen. Bitte prüfen Sie den Vorgang und teilen Sie mir mit, wann ich mit der Überweisung rechnen kann.'],
+['Bitte um Zahlungsaufschub','ich bitte um eine Verlängerung der Zahlungsfrist. Bitte teilen Sie mir schriftlich mit, ob ein Aufschub möglich ist und bis wann ich den Betrag zahlen kann.']
+];
+let words;
+function render(){
+ const [subject,body]=templates[$('#topic').selectedIndex];
+ const date=$('#day').value.split('-').reverse().join('.');
+ const ref=$('#ref').value.trim();
+ $('article').textContent=['An '+$('#office').value,date,ref&&'Referenz: '+ref].filter(Boolean).join('\n')+'\n\nBetreff: '+subject+'\n\nSehr geehrte Damen und Herren,\n\n'+body+'\n\nVielen Dank für Ihre Unterstützung.\n\nMit freundlichen Grüßen\n'+($('#who').value.trim()||'[Vorname Nachname]');
+ $('#msg').textContent='';
+}
+function translate(){
+ const code=$('#lang').value;
+ document.documentElement.lang=code;
+ words=ui[code].split('|');
+ document.querySelectorAll('h1,p,span,#clear,h2,#copy,#paper,small').forEach((el,i)=>el.textContent=words[i]);
+ const topic=$('#topic'), prev=topic.selectedIndex;
+ topic.replaceChildren(...words.slice(14).map(t=>new Option(t)));
+ topic.selectedIndex=Math.max(0,prev);
+ render();
+}
+$('#lang').onchange=translate;
+$('section').oninput=render;
+$('#clear').onclick=()=>{document.querySelectorAll('input').forEach(el=>el.value='');$('#topic').selectedIndex=$('#office').selectedIndex=0;render()};
+$('#paper').onclick=()=>window.print();
+$('#copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('article').textContent);$('#msg').textContent=words[12]}
+ catch{window.getSelection().selectAllChildren($('article'));$('#msg').textContent=words[13]}
+};
+translate();
+</script></html>
