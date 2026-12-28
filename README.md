@@ -1,4 +1,4 @@
-![BriefHilfe-DE — 30 Vorlagen für Briefe auf Deutsch](banner.svg)
+![BriefHilfe-DE — 130 Vorlagen für Briefe auf Deutsch](banner.svg)
 
 <div align="center">
 
@@ -14,7 +14,9 @@ BriefHilfe-DE erstellt bearbeitbare deutsche Briefe aus festen Textvorlagen. Die
 
 ## Themen
 
-Jede Stelle bietet sechs allgemeine Anliegen und vier eigene Vorlagen. Insgesamt gibt es **6 + 6 × 4 = 30 verschiedene Briefe**.
+Wählen Sie unter zehn Empfängern. Neben sechs allgemeinen Vorlagen gibt es 14 eigene Themen für jede der ersten sechs Stellen und zehn für jede der vier weiteren Stellen. **6 + 6 × 14 + 4 × 10 = 130 Briefe.**
+
+Über **PDF speichern** erhalten Sie den bearbeiteten Brief im A4-Format. Das Mondsymbol schaltet auf die dunkle Ansicht um. Der PDF-Hintergrund bleibt weiß.
 
 | Empfänger | Beispiele |
 | --- | --- |
@@ -25,6 +27,10 @@ Jede Stelle bietet sechs allgemeine Anliegen und vier eigene Vorlagen. Insgesamt
 | Familienkasse | Kindergeldzahlung, Kindergeldnummer, Bescheinigung, Kinderzuschlag |
 | Agentur für Arbeit | Stellensuche, Weiterbildung, Anerkennung, Bewerbungsunterlagen |
 | Kita | Betreuungsplatz, Eingewöhnung, Bescheinigung, Betreuungszeiten |
+| Schule | Schulanmeldung, Sprachförderung, Klassenfahrt, Schulwechsel |
+| Vermieter | Heizung, Kaution, Reparaturen, Wohnungsübergabe |
+| Bank | Kontoauszüge, Schließungsbestätigung, Gebühren |
+| Energieversorger | Abschlag, Verbrauch, Abrechnung, Tarif |
 
 > **Vor dem Versand**  
 > Prüfen Sie Empfänger, Namen, Sachverhalt und Fristen. Ergänzen Sie bei Bedarf Anschriften, Daten, Anlagen und Unterschrift. Die Vorlagen bieten sprachliche Hilfe und ersetzen keine Rechtsberatung. Die Website versendet keine Nachrichten.
@@ -32,24 +38,28 @@ Jede Stelle bietet sechs allgemeine Anliegen und vier eigene Vorlagen. Insgesamt
 <a id="uk"></a>
 ### Українською
 
-Виберіть мову, установу й тему. За бажанням додайте ім’я, номер справи й дату. Перевірте німецький текст, доповніть його та скопіюйте, збережіть у TXT або роздрукуйте. Надішліть лист самостійно.
+Виберіть мову, установу й тему. За бажанням додайте ім’я, номер справи й дату. Перевірте німецький текст, доповніть його та скопіюйте, збережіть у PDF чи TXT або роздрукуйте. Надішліть лист самостійно.
 
 <a id="ru"></a>
 ### По-русски
 
-Выберите язык, учреждение и тему. По желанию укажите имя, номер дела и дату. Отредактируйте немецкий текст, проверьте подпись и сохраните письмо до закрытия страницы. Отправить его нужно самостоятельно.
+Выберите язык, учреждение и тему. По желанию укажите имя, номер дела и дату. Отредактируйте немецкий текст, проверьте подпись и сохраните письмо в PDF или TXT до закрытия страницы. Отправить его нужно самостоятельно.
 
 <a id="en"></a>
 ### English
 
-Choose a language, recipient and topic. Add optional details, then edit the German draft. Copy, download as plain text or print it before closing the page. You are responsible for reviewing and sending it.
+Choose a language, recipient and topic. Add optional details, then edit the German draft. Copy, download as PDF or plain text or print it before closing the page. You are responsible for reviewing and sending it.
 
 ## Privacy and limitations
 
 - The app generates letters in the browser. It has no analytics, accounts, remote fonts or application server. The hosting provider receives normal web requests.
-- The app does not persist drafts. Copies and downloads can remain on your device. Use fictional details when testing.
+- Only the light/dark theme preference is stored by the app. The app does not persist drafts. Copies and downloads can remain on your device. Use fictional details when testing.
 - Changing the interface language preserves your edits. Switching templates or changing form details asks before replacing edited text.
 - Free-form text is not translated. Verify facts and any procedural requirements yourself.
+
+## PDF export
+
+PDFs are generated locally with selectable text and automatic page breaks. German, Ukrainian and Russian letters are supported. For unsupported symbols, use Print to PDF. The embedded DejaVu Sans subset includes its own Bitstream Vera license in the last script and font metadata. The MIT license covers the application code.
 
 ## Run locally
 
