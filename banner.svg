@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 260" role="img" aria-label="BriefHilfe-DE — Briefe auf Deutsch">
+<defs><linearGradient id="blue"><stop stop-color="#1638a3"/><stop offset="1" stop-color="#315de0"/></linearGradient></defs>
+<rect width="1100" height="260" rx="26" fill="url(#blue)"/>
+<g font-family="DejaVu Sans, sans-serif" fill="white">
+<text x="54" y="58" font-size="18" letter-spacing="3" font-weight="bold" fill="#ffdc76">DE  /  UK  /  RU  /  EN</text>
+<text x="50" y="143" font-weight="bold" font-size="75" letter-spacing="-3">BriefHilfe-DE</text>
+<text x="55" y="201" font-size="28">30 Vorlagen für Briefe auf Deutsch</text>
+</g><g transform="translate(657 -5)">
+<circle cx="223" cy="142" r="127" fill="#fff" opacity=".09"/>
+<path d="M-5 199Q75 250 98 144T25 109Q8 163 134 110M298 104Q367 121 411 30" stroke="#b3d4ff" stroke-width="2" fill="none" stroke-dasharray="6 7"/>
+<g transform="rotate(-10 202 142)">
+<rect x="113" y="126" width="212" height="132" rx="12" fill="#0c267b" opacity=".35"/>
+<path d="M99 118L196 39Q205 32 214 39L311 118V237H99Z" fill="#e99425"/>
+<rect x="123" y="38" width="164" height="171" rx="8" fill="#fffdf5"/>
+<path d="M143 70H206M143 89H186M143 119H260M143 135H244M143 151H254" stroke="#b8cdf6" stroke-width="6" stroke-linecap="round"/>
+<path d="M143 70H206" stroke="#2548ae" stroke-width="7" stroke-linecap="round"/>
+<rect x="232" y="52" width="40" height="45" fill="#dbe7ff" stroke="#fffdf5" stroke-dasharray="3 4" stroke-width="5"/>
+<path d="M241 85H264M243 81V70H262V81M252 70V81M241 67L252 60 264 67Z" stroke="#3153b2" fill="none" stroke-width="3"/>
+<path d="M99 118L205 193 311 118V232Q311 244 299 244H111Q99 244 99 232Z" fill="#ffc34c"/>
+<path d="M99 236L192 168Q205 159 218 168L311 236Q309 244 299 244H111Q101 244 99 236" fill="#ffdc72"/>
+</g>
+<g fill="#ffe38b"><path id="spark" d="M70 45Q84 45 84 28Q84 45 99 45Q84 45 84 62Q84 45 70 45"/><use href="#spark" x="264" y="122"/><circle cx="333" cy="53" r="5"/><circle cx="66" cy="177" r="4"/></g>
+</g></svg>

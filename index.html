@@ -1,78 +1,219 @@
 <!doctype html>
-<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BriefHilfe-DE</title>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2148bb">
+<title>BriefHilfe-DE · Briefe auf Deutsch</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:24px 5%;max-width:1180px;background:#f2f5f4;color:#163737;font:16px/1.5 system-ui,sans-serif}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-b{font-size:21px;letter-spacing:-.7px}b:before{content:'✉';background:#145952;color:white;padding:5px 9px;border-radius:10px;margin-right:9px}
-h1{font-size:clamp(29px,5vw,46px);letter-spacing:-1.3px;line-height:1.1;margin:40px 0 12px}
-p,small{color:#486563}main{display:grid;grid-template-columns: 2fr 3fr;gap:20px;margin-top:28px}
-section,aside{min-width:0;background:white;border-radius:20px;padding:clamp(18px,3vw,34px);border:1px solid #dfe7e5}
-aside{border-top:5px solid #e6ad47}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:17px}
-input,select,button{font:inherit;font-weight:400;font-size:16px;max-width:100%;border:1px solid #b9cdca;border-radius:10px;background:white;color:inherit;padding:12px}
-label>*{display:block;width:100%;margin-top:6px}
-button{cursor:pointer;font-weight:600}button:first-child{background:#145952;color:white;border-color:#145952}
-h2{font-size:14px;color:#22645d;letter-spacing:1px;margin:0 0 20px}
-article{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;margin-bottom:25px}article:first-line{font-weight:bold}
-small{display:block;margin-top:15px}#msg{color:#145952;font-weight:bold}
-@media(max-width:780px){main{grid-template-columns:1fr}header select{padding:9px}body{padding:18px 4%}}
-@media print{body,aside,main{background:white;border:0;padding:0;display:block;color:black}header,h1,p,section,h2,footer,small,#msg{display:none}}
-</style>
-<header><b>BriefHilfe-DE</b><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="en">English</option></select></header>
-<h1></h1><p></p>
+*{box-sizing:border-box}
+:root{--ink:#17274a;--blue:#2049bf;--line:#dce1ed;--dim:#53617c}
+body{margin:0;background:#f5f6fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}
+.wrap{width:min(1140px,92%);margin:auto}
+header,footer,.row,.brand,button{display:flex;align-items:center;gap:10px}
+header,footer,.row{justify-content:space-between}
+header{padding:21px 0}.brand{font-size:23px;font-weight:800;letter-spacing:-1px}.brand i{font-style:normal;color:var(--blue)}
+select,input,textarea,button{font:inherit;color:inherit;background:white;border:1px solid #cdd5e5;border-radius:12px;padding:12px;min-width:0;max-width:100%}
+select,input,textarea{width:100%;font-size:16px}
+select,button{cursor:pointer}
+header select{width:auto;padding:9px;font-size:15px}
+button{justify-content:center;min-height:44px;font-weight:650;font-size:14px}
+button:hover{background:#edf1ff;color:var(--blue)}
+:focus-visible{outline:3px solid #5997ff;outline-offset:2px}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(110deg,#1638a3,#315de0);color:white;border-radius:26px;padding:38px 4%;margin-bottom:24px}
+.hero svg{position:absolute;height:106%;width:40%;right:1%;top:-2%;z-index:-1}
+.hero div{width:63%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.3vw,54px);line-height:1.07;letter-spacing:-.043em;margin:15px 0}
+.hero p{max-width:490px;color:#eff4ff;font-size:17px}
+.tag{color:#ffdc76;text-transform:uppercase;letter-spacing:1.8px;font-size:12px;font-weight:800}
+main{display:grid;grid-template-columns: minmax(0, .85fr) minmax(0,1.15fr);gap:22px;align-items:start}
+section,aside{background:white;border-radius:22px;padding:26px;border:1px solid var(--line);box-shadow:0 6px 18px #17274a05;min-width:0}
+h2{font-size:21px;letter-spacing:-.55px;display:flex;gap:10px;align-items:center}
+h2:before{content:attr(data-step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7eeff;color:var(--blue);font:700 14px system-ui}
+label{display:block;font-size:14px;font-weight:650;margin-top:18px}
+label span{display:block;margin-bottom:6px}
+label input,label select{font-weight:400}
+#topic{color:#183ea7;background:#f4f7ff;border-color:#a6bcfb}
+#hint,small,footer,summary{font-size:14px;color:var(--dim)}
+#hint{margin-top:8px}
+summary{cursor:pointer;padding:15px 0 0;color:var(--blue);font-weight:650}
+#reset{border:none;padding:4px;color:var(--dim);font-weight:500}
+aside{background:#e8edfa;border-color:#dce3f7}
+.pill{background:white;color:#243f91;border-radius:8px;font-size:12px;font-weight:bold;padding:5px 10px}
+.paper{margin:20px 0;background:white;box-shadow:0 5px 13px #1d376611;border-radius:8px;overflow:hidden}
+.paper:before{display:block;content:'';height:5px;background:repeating-linear-gradient(120deg,#2852c3 0 14px,white 14px 22px,#f6bd42 22px 36px,white 36px 44px)}
+textarea{display:block;resize:vertical;border:0;border-radius:0;padding:26px;line-height:1.55;min-height:320px;overflow:auto;font-family:Georgia,serif;font-size:17px}
+textarea:focus-visible{outline-offset:-3px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions button{flex:1 1 auto;padding:10px}
+#copy{background:var(--blue);color:white;border-color:transparent;flex-grow:3}
+#copy:hover{background:#173894}
+small{display:block;margin-top:12px}
+#status{color:#153991;font-weight:650;font-size:14px;margin-top:8px}
+footer{padding:24px 0 36px;flex-wrap:wrap}a{color:var(--blue)}
+#printout{display:none}
+@media(max-width:850px){main{grid-template-columns:100%}.hero div{width:70%}.hero svg{right:-5%;width:37%}section,aside{padding:20px}main{gap:16px}}
+@media(max-width:550px){header{padding:15px 0}.brand{font-size:19px;gap:6px}.brand svg{width:32px}header select{font-size:14px;max-width:42%}.hero{padding:21px 18px;margin-bottom:16px;border-radius:19px}.hero div{width:100%}.hero svg{width:37%;height:110px;right:-3%;top:6px}.hero h1{width:74%;font-size:29px;overflow-wrap:anywhere;margin:10px 0 17px}.hero p{font-size:14px}.tag{font-size:10px}h2{font-size:18px}section,aside{padding:16px}textarea{padding:18px;font-size:16px}.actions{gap:6px}.actions button{font-size:13px}#copy{flex-basis:100%}}
+@media print{body{background:white;color:black}.wrap{display:none}#printout{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font:12pt/1.5 Arial,sans-serif}@page{margin:24mm}}
+</style></head>
+<body>
+<div class="wrap">
+<header><div class="brand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#2049bf"/><rect x="7" y="12" width="26" height="18" rx="3" fill="#fff"/><path d="M7 13L20 23 33 13" stroke="#2049bf" stroke-width="2.5" fill="#ffcf54"/></svg><div>BriefHilfe<i>-DE</i></div></div>
+<select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="de">Deutsch</option><option value="en">English</option></select></header>
+<div class="hero">
+<div><span class="tag" data-i="0"></span><h1 data-i="1"></h1><p data-i="2"></p></div>
+<svg viewBox="0 0 410 270" aria-hidden="true">
+<circle cx="223" cy="142" r="127" fill="#fff" opacity=".09"/>
+<path d="M-5 199Q75 250 98 144T25 109Q8 163 134 110M298 104Q367 121 411 30" stroke="#b3d4ff" stroke-width="2" fill="none" stroke-dasharray="6 7"/>
+<g transform="rotate(-10 202 142)">
+<rect x="113" y="126" width="212" height="132" rx="12" fill="#0c267b" opacity=".35"/>
+<path d="M99 118L196 39Q205 32 214 39L311 118V237H99Z" fill="#e99425"/>
+<rect x="123" y="38" width="164" height="171" rx="8" fill="#fffdf5"/>
+<path d="M143 70H206M143 89H186M143 119H260M143 135H244M143 151H254" stroke="#b8cdf6" stroke-width="6" stroke-linecap="round"/>
+<path d="M143 70H206" stroke="#2548ae" stroke-width="7" stroke-linecap="round"/>
+<rect x="232" y="52" width="40" height="45" fill="#dbe7ff" stroke="#fffdf5" stroke-dasharray="3 4" stroke-width="5"/>
+<path d="M241 85H264M243 81V70H262V81M252 70V81M241 67L252 60 264 67Z" stroke="#3153b2" fill="none" stroke-width="3"/>
+<path d="M99 118L205 193 311 118V232Q311 244 299 244H111Q99 244 99 232Z" fill="#ffc34c"/>
+<path d="M99 236L192 168Q205 159 218 168L311 236Q309 244 299 244H111Q101 244 99 236" fill="#ffdc72"/>
+</g>
+<g fill="#ffe38b"><path id="spark" d="M70 45Q84 45 84 28Q84 45 99 45Q84 45 84 62Q84 45 70 45"/><use href="#spark" x="264" y="122"/><circle cx="333" cy="53" r="5"/><circle cx="66" cy="177" r="4"/></g>
+</svg></div>
 <main><section>
-<label><span></span><select id="office"><option>Jobcenter</option><option>AOK</option><option>Ausländerbehörde</option><option>Familienkasse</option><option>Agentur für Arbeit</option></select></label>
-<label><span></span><select id="topic"></select></label>
-<label><span></span><input id="who" maxlength="120" autocomplete="off"></label>
-<label><span></span><input id="ref" maxlength="80" autocomplete="off"></label>
-<label><span></span><input type="date" id="day"></label>
-<button id="clear"></button>
+<div class="row"><h2 data-step="1" data-i="3"></h2><button id="reset" data-i="4"></button></div>
+<label><span data-i="5"></span><select id="office"><option>Jobcenter</option><option>AOK</option><option>Ausländerbehörde</option><option>Familienkasse</option><option>Agentur für Arbeit</option><option>Kita</option></select></label>
+<label><span data-i="6"></span><select id="topic"></select></label>
+<p id="hint" data-i="7"></p>
+<details open><summary data-i="8"></summary>
+<label><span data-i="9"></span><input id="who" maxlength="120" autocomplete="off"></label>
+<label><span data-i="10"></span><input id="ref" maxlength="90" autocomplete="off"></label>
+<label><span data-i="11"></span><input id="day" type="date"></label>
+</details>
 </section>
-<aside><h2></h2><article lang="de"></article>
-<footer><button id="copy"></button><button id="paper"></button></footer>
-<div role="status" id="msg"></div><small></small></aside></main>
+<aside><div class="row"><h2 data-step="2" data-i="12"></h2><b class="pill">DE</b></div>
+<small data-i="13"></small>
+<div class="paper"><textarea lang="de" aria-label="Brief auf Deutsch" spellcheck="true" id="letter"></textarea></div>
+<div class="actions"><button id="copy" data-i="14"></button><button id="save" data-i="15"></button><button id="print" data-i="16"></button></div>
+<div role="status" id="status"></div><small data-i="17"></small></aside>
+</main>
+<footer><span data-i="18"></span><a href="https://github.com/annasokolovskaa239-cyber/BriefHilfe-DE">BriefHilfe-DE · GitHub ↗</a></footer>
+</div><div lang="de" id="printout"></div>
 <script>
-const $=s=>document.querySelector(s);
+'use strict';
 const ui={
-ru:'Письмо на немецком|Выбери учреждение и тему. Личные данные можно добавить после копирования.|Кому|О чём пишем|Имя и фамилия латиницей|Номер дела или страховки|Дата письма|Очистить|ТЕКСТ ПИСЬМА · DE|Скопировать|Печать|Проверь текст и подпись. Данные обрабатываются в браузере. Сайт не отправляет письма.|Скопировано|Текст выделен. Выбери «Копировать».|Статус заявления|Подтверждение получения документов|Запись на приём|Какие документы нужны?|Задержка выплаты|Просьба об отсрочке платежа',
-uk:'Лист німецькою|Вибери установу й тему. Особисті дані можна додати після копіювання.|Кому|Тема звернення|Ім’я та прізвище латиницею|Номер справи або страхування|Дата листа|Очистити|ТЕКСТ ЛИСТА · DE|Копіювати|Друк|Перевір текст і підпис. Дані обробляються у браузері. Сайт не надсилає листів.|Скопійовано|Текст виділено. Обери «Копіювати».|Стан розгляду заяви|Підтвердження отримання документів|Запис на прийом|Які документи потрібні?|Затримка виплати|Прохання відстрочити платіж',
-de:'Brief auf Deutsch|Wähle die Stelle und das Thema. Persönliche Daten kannst du nach dem Kopieren ergänzen.|An wen|Anliegen|Vor- und Nachname|Aktenzeichen oder Versicherungsnummer|Briefdatum|Leeren|BRIEFTEXT · DE|Kopieren|Drucken|Prüfe Text und Unterschrift. Die Daten bleiben im Browser. Die Seite verschickt keine Briefe.|Kopiert|Text markiert. Wähle „Kopieren“.|Stand meines Antrags|Eingang bestätigen|Termin vereinbaren|Benötigte Unterlagen|Ausstehende Zahlung|Zahlungsaufschub',
-en:'Write a letter in German|Choose an institution and a topic. You can add personal details after copying.|Recipient|Topic|Full name in Latin letters|Case or insurance number|Letter date|Clear|LETTER · DE|Copy|Print|Check the text and signature. Data is processed in your browser. This site does not send letters.|Copied|Text selected. Choose Copy.|Application status|Confirm receipt of documents|Request an appointment|Required documents|Delayed payment|Request more time to pay'
+ru:'30 шаблонов · 4 языка|Письмо на немецком|Выбери, кому и о чём хочешь написать. Черновик появится сразу.|Твоё письмо|Сбросить|Кому|О чём пишем|В списке есть общие темы и письма для выбранного учреждения.|Мои данные (по желанию)|Имя и фамилия латиницей|Номер дела или страховки|Дата письма|Черновик|Текст можно править прямо здесь. Сначала заполни нужные поля формы.|Скопировать|Скачать TXT|Печать|Проверь факты и подпись. Сайт не отправляет письма и не сохраняет черновики.|Данные обрабатываются в браузере. Это шаблоны, а не юридическая консультация.|Скопировано|Текст выделен. Выбери «Копировать».|Заменить текст письма? Твои ручные правки будут потеряны.|Сбросить поля и текст письма?|Введи текст письма.|Исправь дату.',
+uk:'30 шаблонів · 4 мови|Лист німецькою|Вибери установу й тему звернення. Чернетка з’явиться одразу.|Твій лист|Очистити|Кому|Тема звернення|У списку є загальні теми й листи для вибраної установи.|Мої дані (необов’язково)|Ім’я та прізвище латиницею|Номер справи або страхування|Дата листа|Чернетка|Текст можна редагувати тут. Спочатку заповни поля форми.|Копіювати|Завантажити TXT|Друк|Перевір факти та підпис. Сайт не надсилає листів і не зберігає чернеток.|Дані обробляються у браузері. Шаблони не замінюють юридичну консультацію.|Скопійовано|Текст виділено. Обери «Копіювати».|Замінити лист? Твої зміни в тексті буде втрачено.|Очистити поля й текст листа?|Введи текст листа.|Виправ дату.',
+de:'30 Vorlagen · 4 Sprachen|Briefe auf Deutsch|Wähle die Stelle und dein Anliegen. Dein Entwurf erscheint sofort.|Dein Brief|Leeren|Empfänger|Anliegen|Die Liste enthält allgemeine und spezifische Vorlagen für deine Auswahl.|Meine Angaben (optional)|Vor- und Nachname|Aktenzeichen oder Versicherungsnummer|Briefdatum|Entwurf|Hier kannst du den Text bearbeiten. Fülle zuerst die Formularfelder aus.|Kopieren|TXT speichern|Drucken|Prüfe Angaben und Unterschrift. Die Seite verschickt keine Briefe und speichert keine Entwürfe.|Die Eingaben bleiben im Browser. Die Vorlagen ersetzen keine Rechtsberatung.|Kopiert|Text markiert. Wähle „Kopieren“.|Brief ersetzen? Manuelle Änderungen gehen verloren.|Formular und Brief zurücksetzen?|Bitte Text eingeben.|Bitte Datum korrigieren.',
+en:'30 templates · 4 languages|Letters in German|Choose a recipient and a topic to create a draft instantly.|Your letter|Reset|Recipient|Topic|Choose from general topics and requests specific to this institution.|My details (optional)|Full name in Latin letters|Case or insurance number|Letter date|Draft|Edit the text here after filling in the form.|Copy text|Save TXT|Print|Check the facts and signature. This site does not send letters or store drafts.|Your data stays in the browser. Templates do not replace legal advice.|Copied|Text selected. Choose Copy.|Replace this draft? Your manual edits will be lost.|Reset all fields and the draft?|Enter your letter text.|Check the date.'
 };
-const templates=[
-['Bearbeitungsstand meines Antrags','bitte teilen Sie mir mit, wie weit die Bearbeitung meines Antrags fortgeschritten ist und wann ich voraussichtlich mit einer Entscheidung rechnen kann.'],
-['Eingangsbestätigung','bitte bestätigen Sie mir schriftlich, wann meine Unterlagen bei Ihnen eingegangen sind. Bitte teilen Sie mir auch mit, ob noch etwas fehlt.'],
-['Terminanfrage','ich möchte mein Anliegen gerne persönlich mit Ihnen besprechen. Könnten Sie mir bitte einen Termin vorschlagen und mitteilen, welche Unterlagen ich mitbringen soll?'],
-['Benötigte Unterlagen','bitte teilen Sie mir mit, welche Unterlagen Sie für die Bearbeitung meines Anliegens benötigen und bis wann ich diese einreichen soll.'],
-['Ausstehende Zahlung','die erwartete Zahlung ist bisher nicht auf meinem Konto eingegangen. Bitte prüfen Sie den Vorgang und teilen Sie mir mit, wann ich mit der Überweisung rechnen kann.'],
-['Bitte um Zahlungsaufschub','ich bitte um eine Verlängerung der Zahlungsfrist. Bitte teilen Sie mir schriftlich mit, ob ein Aufschub möglich ist und bis wann ich den Betrag zahlen kann.']
+// Recipient index (-1 = general), RU, UK, DE, EN, German body.
+const templates = [
+[-1,'Статус заявления','Стан розгляду заяви','Bearbeitungsstand meines Antrags','Application status','bitte teilen Sie mir mit, wie weit die Bearbeitung meines Antrags fortgeschritten ist und wann ich voraussichtlich mit einer Entscheidung rechnen kann.'],
+[-1,'Подтвердить получение документов','Підтвердити отримання документів','Eingang meiner Unterlagen','Confirm receipt of documents','bitte bestätigen Sie mir schriftlich, wann meine Unterlagen bei Ihnen eingegangen sind. Bitte teilen Sie mir auch mit, ob noch etwas fehlt.'],
+[-1,'Записаться на приём','Записатися на прийом','Terminanfrage','Request an appointment','ich möchte mein Anliegen gerne persönlich mit Ihnen besprechen. Könnten Sie mir bitte einen Termin vorschlagen und mitteilen, welche Unterlagen ich mitbringen soll?'],
+[-1,'Какие документы нужны?','Які документи потрібні?','Benötigte Unterlagen','Required documents','bitte teilen Sie mir mit, welche Unterlagen Sie für die Bearbeitung meines Anliegens benötigen und bis wann ich diese einreichen soll.'],
+[-1,'Перенести встречу','Перенести зустріч','Bitte um einen Ersatztermin','Reschedule an appointment','leider kann ich den vereinbarten Termin nicht wahrnehmen. Könnten Sie mir bitte einen neuen Termin vorschlagen und die Änderung schriftlich bestätigen?'],
+[-1,'Продлить срок подачи документов','Продовжити строк подання документів','Fristverlängerung für die Nachreichung von Unterlagen','Extend a document deadline','ich benötige mehr Zeit, um die angeforderten Unterlagen vollständig einzureichen. Können Sie mir bitte schriftlich mitteilen, ob eine Fristverlängerung möglich ist und bis wann ich die Unterlagen nachreichen kann?'],
+[0,'Задержка выплаты','Затримка виплати','Ausstehende Zahlung','Delayed payment','die erwartete Zahlung ist bisher nicht auf meinem Konto eingegangen. Bitte prüfen Sie den Vorgang und teilen Sie mir mit, wann ich mit der Überweisung rechnen kann.'],
+[0,'Объяснить расчёт пособия','Пояснити розрахунок допомоги','Erläuterung der Leistungsberechnung','Explain benefit calculation','bitte erläutern Sie mir die Berechnung meiner Leistungen im letzten Bescheid. Welche Beträge wurden als Einkommen berücksichtigt und welche Abzüge wurden vorgenommen? Bitte senden Sie mir eine nachvollziehbare Aufstellung.'],
+[0,'Аренда и отопление','Оренда й опалення','Kosten für Unterkunft und Heizung','Rent and heating costs','bitte teilen Sie mir getrennt mit, welche Beträge Sie für meine Miete, die Nebenkosten und die Heizkosten berücksichtigt haben. Welche Beträge überweisen Sie direkt an den Vermieter?'],
+[0,'Остаток долга и удержания','Залишок боргу й утримання','Übersicht über Rückzahlungen','Outstanding balance and deductions','bitte senden Sie mir eine aktuelle Übersicht über die ursprüngliche Forderung, die bereits verbuchten Rückzahlungen und den noch offenen Betrag. Bitte geben Sie auch die Höhe der monatlichen Einbehalte an.'],
+[1,'Отсрочка платежа','Відстрочення платежу','Bitte um Zahlungsaufschub','Payment extension','ich bitte um eine Verlängerung der Zahlungsfrist. Bitte teilen Sie mir schriftlich mit, ob ein Aufschub möglich ist und bis wann ich den Betrag zahlen kann.'],
+[1,'Разъяснить доплату за реабилитацию','Пояснити доплату за реабілітацію','Zuzahlung zur Rehabilitation','Explain a rehabilitation charge','bitte erläutern Sie mir, für welche Tage und in welcher Höhe Sie eine Zuzahlung für die Rehabilitation berechnet haben. Wurden bereits geleistete Zahlungen berücksichtigt?'],
+[1,'Справка о страховании','Довідка про страхування','Versicherungsbescheinigung','Proof of insurance','bitte stellen Sie mir eine aktuelle Bescheinigung über meinen Krankenversicherungsschutz aus und teilen Sie mir mit, wie ich diese erhalten kann.'],
+[1,'Новая страховая карта','Нова страхова картка','Ersatz für die Gesundheitskarte','Replacement health card','ich benötige eine neue elektronische Gesundheitskarte. Wie kann ich diese beantragen und wie kann ich meinen Versicherungsschutz bis zum Erhalt der neuen Karte nachweisen?'],
+[2,'Продление ВНЖ','Продовження дозволу на проживання','Verlängerung des Aufenthaltstitels','Residence permit renewal','ich möchte mich über die Verlängerung meines Aufenthaltstitels informieren. Bitte teilen Sie mir mit, wie ich den Antrag stellen kann, welche Nachweise erforderlich sind und ob ich dafür einen Termin benötige.'],
+[2,'Временное подтверждение статуса','Тимчасове підтвердження статусу','Anfrage zur Fiktionsbescheinigung','Temporary proof of status','bitte teilen Sie mir mit, ob in meinem Fall eine Fiktionsbescheinigung ausgestellt werden kann. Welche Unterlagen benötigen Sie für die Prüfung und wie kann ich einen Termin vereinbaren?'],
+[2,'Готова ли карта ВНЖ?','Чи готова картка дозволу на проживання?','Abholung des elektronischen Aufenthaltstitels','Residence card collection','ist mein elektronischer Aufenthaltstitel bereits zur Abholung bereit? Bitte informieren Sie mich über das weitere Vorgehen und die erforderlichen Unterlagen für die Abholung.'],
+[2,'Утрата карты ВНЖ','Втрата картки дозволу на проживання','Verlust des elektronischen Aufenthaltstitels','Lost residence card','ich habe meinen elektronischen Aufenthaltstitel verloren. Bitte teilen Sie mir mit, wie ich eine Ersatzkarte beantragen kann und welche weiteren Schritte in meinem Fall erforderlich sind.'],
+[3,'Задержка Kindergeld','Затримка Kindergeld','Ausstehende Kindergeldzahlung','Delayed child benefit','das erwartete Kindergeld ist bisher nicht eingegangen. Bitte prüfen Sie den Zahlungsstand und teilen Sie mir mit, ob Sie noch Angaben von mir benötigen.'],
+[3,'Узнать номер Kindergeld','Дізнатися номер Kindergeld','Mitteilung der Kindergeldnummer','Child benefit reference number','ich benötige meine Kindergeldnummer. Bitte teilen Sie mir mit, wie ich diese auf sicherem Weg erhalten kann und welche Angaben Sie zur Identifizierung benötigen.'],
+[3,'Справка о выплатах','Довідка про виплати','Bescheinigung über Kindergeldzahlungen','Child benefit statement','bitte stellen Sie mir eine Bescheinigung über die bisherigen Kindergeldzahlungen im laufenden Kalenderjahr aus. Ich benötige eine Aufstellung nach Monaten und Beträgen.'],
+[3,'Документы на Kinderzuschlag','Документи на Kinderzuschlag','Unterlagen zum Kinderzuschlag','Child supplement documents','ich möchte mich über den Kinderzuschlag informieren. Welche Nachweise zu Einkommen und Wohnkosten benötige ich für den Antrag und für welchen Zeitraum soll ich diese einreichen?'],
+[4,'Консультация по поиску работы','Консультація з пошуку роботи','Beratung zur Stellensuche','Job search consultation','ich suche eine passende Arbeitsstelle und möchte mich zu meinen beruflichen Möglichkeiten beraten lassen. Bitte schlagen Sie mir einen Beratungstermin vor.'],
+[4,'Финансирование обучения','Фінансування навчання','Förderung einer Weiterbildung','Training support','ich interessiere mich für eine berufliche Weiterbildung. Könnten Sie mir bitte mitteilen, welche Fördermöglichkeiten in Betracht kommen und welche Informationen Sie vorab von mir benötigen?'],
+[4,'Признание диплома','Визнання диплома','Beratung zur Anerkennung meines Abschlusses','Recognition of qualifications','ich möchte meinen im Ausland erworbenen Berufsabschluss anerkennen lassen. Können Sie mir eine zuständige Beratungsstelle nennen und mich über mögliche Unterstützung informieren?'],
+[4,'Проверить резюме','Перевірити резюме','Beratung zu Bewerbungsunterlagen','CV review','ich möchte meinen Lebenslauf und mein Anschreiben überarbeiten. Bieten Sie hierfür eine Beratung an? Bitte teilen Sie mir mit, wie ich einen Termin buchen kann.'],
+[5,'Свободное место в садике','Вільне місце в садочку','Anfrage zu einem Betreuungsplatz','Daycare availability','ich interessiere mich für einen Betreuungsplatz für mein Kind. Gibt es derzeit freie Plätze oder eine Warteliste? Bitte informieren Sie mich auch über die Anmeldung.'],
+[5,'Обсудить адаптацию','Обговорити адаптацію','Gespräch zur Eingewöhnung','Settling-in meeting','ich würde gerne mit Ihnen besprechen, wie die Eingewöhnung meines Kindes verläuft. Welche nächsten Schritte empfehlen Sie und wann können wir uns dazu austauschen?'],
+[5,'Справка о посещении садика','Довідка про відвідування садочка','Betreuungsbescheinigung','Daycare attendance certificate','bitte stellen Sie mir eine Bescheinigung über die Betreuung meines Kindes aus. Bitte geben Sie darin den Beginn der Betreuung und die vereinbarten Betreuungszeiten an.'],
+[5,'Изменить часы пребывания','Змінити години перебування','Änderung der Betreuungszeiten','Change daycare hours','ich möchte die Betreuungszeiten meines Kindes ändern. Welche Zeiten sind verfügbar und ab wann wäre eine Änderung möglich? Bitte teilen Sie mir mit, wie ich die Änderung beantragen kann.']
 ];
-let words;
-function render(){
- const [subject,body]=templates[$('#topic').selectedIndex];
- const date=$('#day').value.split('-').reverse().join('.');
- const ref=$('#ref').value.trim();
- $('article').textContent=['An '+$('#office').value,date,ref&&'Referenz: '+ref].filter(Boolean).join('\n')+'\n\nBetreff: '+subject+'\n\nSehr geehrte Damen und Herren,\n\n'+body+'\n\nVielen Dank für Ihre Unterstützung.\n\nMit freundlichen Grüßen\n'+($('#who').value.trim()||'[Vorname Nachname]');
- $('#msg').textContent='';
+const el=id=>document.getElementById(id);
+const lang=el('lang'),office=el('office'),topic=el('topic'),letter=el('letter');
+const fields=[office,topic,el('who'),el('ref'),el('day')];
+let words, original='', previous=[];
+function choices(index){
+ return templates.map((row,id)=>({row,id})).filter(({row})=>row[0]===index||row[0]===-1);
+}
+function options(selected){
+ const column={ru:1,uk:2,de:3,en:4}[lang.value];
+ const items=choices(office.selectedIndex);
+ topic.replaceChildren(...items.map(({row,id})=>new Option(row[column],String(id))));
+ topic.value=items.some(item=>String(item.id)===selected)?selected:'0';
 }
 function translate(){
- const code=$('#lang').value;
- document.documentElement.lang=code;
- words=ui[code].split('|');
- document.querySelectorAll('h1,p,span,#clear,h2,#copy,#paper,small').forEach((el,i)=>el.textContent=words[i]);
- const topic=$('#topic'), prev=topic.selectedIndex;
- topic.replaceChildren(...words.slice(14).map(t=>new Option(t)));
- topic.selectedIndex=Math.max(0,prev);
+ document.documentElement.lang=lang.value;
+ words=ui[lang.value].split('|');
+ document.querySelectorAll('[data-i]').forEach(node=>node.textContent=words[node.dataset.i]);
+ options(topic.value);
+ el('status').textContent='';
+}
+function compose([recipient,id,name,reference,day]){
+ const [, , ,subject, ,body]=templates[Number(id)];
+ const address=['An das Jobcenter','An die AOK','An die Ausländerbehörde','An die Familienkasse','An die Agentur für Arbeit','An die Kita-Leitung'][['Jobcenter','AOK','Ausländerbehörde','Familienkasse','Agentur für Arbeit','Kita'].indexOf(recipient)];
+ const head=[address,day.split('-').reverse().join('.'),reference.trim()&&'Referenz: '+reference.trim()].filter(Boolean).join('\n');
+ return [head,'Betreff: '+subject,'Sehr geehrte Damen und Herren,',body,'Vielen Dank für Ihre Unterstützung.','Mit freundlichen Grüßen\n'+(name.trim()||'[Vorname Nachname]')].join('\n\n');
+}
+function fit(){
+ letter.style.height='auto';
+ letter.style.height=letter.scrollHeight+'px';
+ el('printout').textContent=letter.value;
+ el('status').textContent='';
+}
+function render(){
+ previous=fields.map(f=>f.value);
+ letter.value=original=compose(previous);
+ fit();
+}
+function update(event){
+ if(letter.value!==original&&!confirm(words[21])){
+  event.target.value=previous[fields.indexOf(event.target)];
+  return;
+ }
+ if(event.target===office) options(topic.value);
  render();
 }
-$('#lang').onchange=translate;
-$('section').oninput=render;
-$('#clear').onclick=()=>{document.querySelectorAll('input').forEach(el=>el.value='');$('#topic').selectedIndex=$('#office').selectedIndex=0;render()};
-$('#paper').onclick=()=>window.print();
-$('#copy').onclick=async()=>{
- try{await navigator.clipboard.writeText($('article').textContent);$('#msg').textContent=words[12]}
- catch{window.getSelection().selectAllChildren($('article'));$('#msg').textContent=words[13]}
+fields.forEach(f=>f.addEventListener(f.tagName==='SELECT'?'change':'input',update));
+lang.onchange=()=>{translate();fit()};
+letter.oninput=fit;
+window.addEventListener('resize',fit);
+el('reset').onclick=()=>{
+ if(!confirm(words[22]))return;
+ office.selectedIndex=0;
+ options('0');
+ fields.slice(2).forEach(f=>f.value='');
+ render();
 };
-translate();
-</script></html>
+function ready(){
+ if(!letter.value.trim()){el('status').textContent=words[23];return false}
+ if(!el('day').validity.valid){el('status').textContent=words[24];return false}
+ return true;
+}
+el('copy').onclick=async()=>{
+ if(!ready())return;
+ try{await navigator.clipboard.writeText(letter.value);el('status').textContent=words[19]}
+ catch{letter.focus();letter.select();el('status').textContent=words[20]}
+};
+el('save').onclick=()=>{
+ if(!ready())return;
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([letter.value],{type:'text/plain;charset=utf-8'}));
+ link.download='Brief-DE.txt';
+ document.body.append(link);link.click();link.remove();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+el('print').onclick=()=>{if(ready()){el('printout').textContent=letter.value;window.print()}};
+translate();render();
+</script>
+</body></html>
